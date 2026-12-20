@@ -1,0 +1,37 @@
+{
+  "name": "forpedeef",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Merge, sign and mark up PDFs on your own computer.",
+  "scripts": {
+    "start": "node server/serve.mjs",
+    "assets": "node scripts/copy-pdfjs.mjs",
+    "dev": "npm run assets && vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run assets && tsc --noEmit && vite build",
+    "window": "node node_modules/electron/install.js",
+    "test": "vitest run",
+    "e2e": "node tests/dropped.mjs && node tests/e2e.mjs && node tests/window.mjs"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "2.11.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
+    "@fontsource-variable/ysabeau-office": "5.3.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.1",
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
